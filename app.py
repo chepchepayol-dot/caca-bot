@@ -56,12 +56,22 @@ def set_background(image_name):
         st.markdown(
             f"""
             <style>
+            :root {{ color-scheme: light; }}
             .stApp {{
+                background-color: #f4f6fa;
                 background-image:
                     linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
                     url("data:{mime};base64,{data}");
-                background-size: cover; 300px;
+                background-size: cover;
+                background-position: center top;
+                background-repeat: no-repeat;
                 background-attachment: fixed;
+            }}
+            @media (max-width: 900px) {{
+                .stApp {{
+                    background-attachment: scroll;
+                    background-position: 65% top;
+                }}
             }}
             </style>
             """,
