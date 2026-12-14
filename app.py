@@ -67,6 +67,32 @@ def set_background(image_name):
                 background-repeat: no-repeat;
                 background-attachment: fixed;
             }}
+            html {{ color-scheme: light only; }}
+
+.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3,
+.stApp label, .stApp span, [data-testid="stChatMessage"] * {{
+    color: #1f2937 !important;
+}}
+[data-testid="stHeader"] {{
+    background: rgba(255,255,255,0.85) !important;
+}}
+[data-testid="stHeader"] * {{
+    color: #1f2937 !important;
+}}
+[data-testid="stBottom"] > div {{
+    background: transparent !important;
+}}
+[data-testid="stChatMessage"] {{
+    background: rgba(255,255,255,0.75) !important;
+    border-radius: 12px;
+}}
+[data-testid="stChatInput"] > div {{
+    background: #ffffff !important;
+}}
+[data-testid="stChatInput"] textarea {{
+    color: #1f2937 !important;
+    background: #ffffff !important;
+}}
             @media (max-width: 900px) {{
                 .stApp {{
                     background-attachment: scroll;
