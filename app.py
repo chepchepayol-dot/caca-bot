@@ -56,42 +56,48 @@ def set_background(image_name):
         st.markdown(
             f"""
             <style>
-            :root {{ color-scheme: light; }}
-            .stApp {{
-                background-color: #f4f6fa;
-                background-image:
-                    linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
-                    url("data:{mime};base64,{data}");
-                background-size: cover;
-                background-position: center top;
-                background-repeat: no-repeat;
-                background-attachment: fixed;
-            }}
-            html {{ color-scheme: light only; }}
+            html {{ color-scheme: light dark; }}
 
-.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3,
-.stApp label, .stApp span, [data-testid="stChatMessage"] * {{
+.stApp {{
+    background-color: #f4f6fa;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.80), rgba(255,255,255,0.80)),
+        url("data:{mime};base64,{data}");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}}
+.stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp label,
+[data-testid="stChatMessage"] * {{
     color: #1f2937 !important;
-}}
-[data-testid="stHeader"] {{
-    background: rgba(255,255,255,0.85) !important;
-}}
-[data-testid="stHeader"] * {{
-    color: #1f2937 !important;
-}}
-[data-testid="stBottom"] > div {{
-    background: transparent !important;
 }}
 [data-testid="stChatMessage"] {{
     background: rgba(255,255,255,0.75) !important;
     border-radius: 12px;
 }}
-[data-testid="stChatInput"] > div {{
-    background: #ffffff !important;
+
+@media (prefers-color-scheme: dark) {{
+    .stApp {{
+        background-color: #111418;
+        background-image:
+            linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+            url("data:{mime};base64,{data}");
+    }}
+    .stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp label,
+    [data-testid="stChatMessage"] * {{
+        color: #f3f4f6 !important;
+    }}
+    [data-testid="stChatMessage"] {{
+        background: rgba(0,0,0,0.45) !important;
+    }}
 }}
-[data-testid="stChatInput"] textarea {{
-    color: #1f2937 !important;
-    background: #ffffff !important;
+
+@media (max-width: 900px) {{
+    .stApp {{
+        background-attachment: scroll;
+        background-position: 65% top;
+    }}
 }}
             @media (max-width: 900px) {{
                 .stApp {{
