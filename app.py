@@ -56,15 +56,15 @@ def set_background(image_name):
         st.markdown(
             f"""
             <style>
-            html {{ color-scheme: light dark; }}
+          html {{ color-scheme: light dark; }}
 
 .stApp {{
     background-color: #f4f6fa;
     background-image:
-        linear-gradient(rgba(255,255,255,0.80), rgba(255,255,255,0.80)),
+        linear-gradient(rgba(255,255,255,0.40), rgba(255,255,255,0.40)),
         url("data:{mime};base64,{data}");
-    background-size: cover;
-    background-position: center top;
+    background-size: 100% 100%, cover;
+    background-position: center, center top;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }}
@@ -73,7 +73,7 @@ def set_background(image_name):
     color: #1f2937 !important;
 }}
 [data-testid="stChatMessage"] {{
-    background: rgba(255,255,255,0.75) !important;
+    background: rgba(255,255,255,0.78) !important;
     border-radius: 12px;
 }}
 
@@ -81,7 +81,7 @@ def set_background(image_name):
     .stApp {{
         background-color: #111418;
         background-image:
-            linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+            linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.50)),
             url("data:{mime};base64,{data}");
     }}
     .stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp label,
@@ -89,22 +89,17 @@ def set_background(image_name):
         color: #f3f4f6 !important;
     }}
     [data-testid="stChatMessage"] {{
-        background: rgba(0,0,0,0.45) !important;
+        background: rgba(0,0,0,0.55) !important;
     }}
 }}
 
 @media (max-width: 900px) {{
     .stApp {{
-        background-attachment: scroll;
-        background-position: 65% top;
+        background-size: 100% 100%, 100% auto;
+        background-position: center, center 56px;
+        background-attachment: scroll, scroll;
     }}
 }}
-            @media (max-width: 900px) {{
-                .stApp {{
-                    background-attachment: scroll;
-                    background-position: 65% top;
-                }}
-            }}
             </style>
             """,
             unsafe_allow_html=True,
