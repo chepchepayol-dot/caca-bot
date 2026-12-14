@@ -95,7 +95,7 @@ def set_background(image_name):
 
 @media (max-width: 900px) {{
     .stApp {{
-        background-size: 40vh 40vh, 4vh auto;
+        background-size: 100%, 100%, 100%, auto;
         background-position: center, center 56px;
         background-attachment: scroll, scroll;
     }}
