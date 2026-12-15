@@ -165,3 +165,4 @@ if prompt := st.chat_input("Ask me about computers..."):
                     st.session_state.messages.pop()
 
 st.sidebar.write(f"Questions left this session: {max(0, MAX_PER_SESSION - st.session_state.uses)}")
+st.sidebar.write(f"Follow CacaBot on Youtube: [Chepistry](https://www.youtube.com/@chepistry)")
