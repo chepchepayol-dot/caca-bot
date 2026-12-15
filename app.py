@@ -110,7 +110,7 @@ def set_background(image_name):
 set_background("background.jpg.jpg")
 
 MAX_PER_SESSION = 20   # questions each visitor can ask
-DAILY_LIMIT = 22       # questions for the whole app per day (keep below your real limit)
+DAILY_LIMIT = 40       # questions for the whole app per day (keep below your real limit)
 
 @st.cache_resource
 def usage_tracker():
